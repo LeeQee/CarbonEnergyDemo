@@ -1,0 +1,245 @@
+{
+  "checkedAt": "2026-11-29T09:53:03.248816+08:00",
+  "passed": 34,
+  "failed": 0,
+  "items": [
+    {
+      "menu": "台账列表",
+      "key": "ledger",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "aeed5b25e9da2e95a44aa3f930dcbac6eb2d395fae70c237c120c0c6f1453ba1"
+    },
+    {
+      "menu": "运行状态监控",
+      "key": "status",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "1b9dc9568f67e3f2e42b7d2b9cf993a68e725fa215428081e7d4c8afe0f433d2"
+    },
+    {
+      "menu": "数据质量看板",
+      "key": "quality",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "467ae0f4b29df7758c151337fa33d37ca7e891d760c3d012ddcfd359d217505e"
+    },
+    {
+      "menu": "采集任务管理",
+      "key": "task",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "5f08ab1603ac1d3963f94328b3122ae3b08911b60471b3dede43b3ffa9672f6f"
+    },
+    {
+      "menu": "检定与轮换管理",
+      "key": "verify",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "b08878e5865f8510dbcb05d13fbefb80ee31c5cebdf6236a5a5447bd14fb75fb"
+    },
+    {
+      "menu": "线网能耗总览",
+      "key": "net-overview",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "1330c46c5c2c5b66d24f36426813119ca36d300b4d9678a46e14a6db410ef4c4"
+    },
+    {
+      "menu": "线路能耗管理",
+      "key": "line-overview",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "56d90a828ac0b4fbec60e991693c33fe058707f62ef2b188a0fb00a0841fb671"
+    },
+    {
+      "menu": "分系统能耗",
+      "key": "sys-energy",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "180d1a717f937a1a61a2a855257ba05ce05304c56a4467f6186c396c6dc78318"
+    },
+    {
+      "menu": "实时负荷监控",
+      "key": "realtime-load",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "175ac6e5c947a4a86f9e4e9ded1a44b6cdd7b22abb332af4b663863c798dad0b"
+    },
+    {
+      "menu": "能源驾驶舱",
+      "key": "energy-cockpit",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "297b6e9909c04f384bfc6b35ed08bb7beaa69a05c2a9cd604823809c37b261f6"
+    },
+    {
+      "menu": "损耗可视化",
+      "key": "loss-analysis",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "81b0d38bc101a6983f0c1ad8c39a3b926681d8d35060074db8903296b756b384"
+    },
+    {
+      "menu": "碳指标展示",
+      "key": "carbon-metrics",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "afeb7f481206ea8d1c158aa4c7905289d16a3e8c246b9b4aa537d25220fa22a0"
+    },
+    {
+      "menu": "报告中心",
+      "key": "report-center",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "14d8ea8758a7c180f0befa88c6baeb54237f5cea1aa3a4c80ecdd951a25e4e47"
+    },
+    {
+      "menu": "能耗异常分析报告",
+      "key": "anomaly-report",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "c7982ea95aa4204be236d6ec786295c572d5ed21517791c084736ef6bea8d1da"
+    },
+    {
+      "menu": "碳排放报告",
+      "key": "carbon-report",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "c6b9e41b5451b33d8746684378e2ad57d1958c5f0048e56460b4347534508553"
+    },
+    {
+      "menu": "节能效果验证报告",
+      "key": "saving-verify",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "45d7443ce788b23a2808efed3de2c6109ecc15d52efaf6edef8df0d22c19d6ec"
+    },
+    {
+      "menu": "负荷预测与建议",
+      "key": "bigdata",
+      "status": "通过",
+      "scope": "造数、训练、独立日期回测、96 点预测、两类削峰结论、导出文件",
+      "sha256": "3df00580248aa51123f6951644dda057780b5e1ed86f13dad6f4c98f77905902"
+    },
+    {
+      "menu": "用能异常诊断",
+      "key": "diagnosis",
+      "status": "通过",
+      "scope": "核查 → 处置 → 失败返修 → 新测点复测 → 关闭 → 刷新导出工单",
+      "sha256": "fba27a66f8bf0c034ff4298bfd2c1bd8e4c6acb45b184b55a40fe168549b035f"
+    },
+    {
+      "menu": "节能策略执行",
+      "key": "strategy",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "69077d06ffab7452395bab5e5c71e81b788945ef392178d2e0f9a40f526f7f05"
+    },
+    {
+      "menu": "节能评估与成效",
+      "key": "saving-effect",
+      "status": "通过",
+      "scope": "缺表拦截 → 补证核算 → 退回与复核 → 刷新导出年度报告",
+      "sha256": "07c5fc22a5f9992646e48932b5db7ebf85688f7684ef5ba9d3b7aef3eb1db54e"
+    },
+    {
+      "menu": "设备健康预测",
+      "key": "device-health",
+      "status": "通过",
+      "scope": "核查 → 处置 → 失败返修 → 新测点复测 → 关闭 → 刷新导出工单",
+      "sha256": "23f739a982f33281593990c994af508132d97aac69633fd3b027e5a4c0e66ceb"
+    },
+    {
+      "menu": "客流环控耦合分析",
+      "key": "coupling",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "c7d40fe5118c8f9cdc36f44c1927433b7f0da6f349b71b5738ac80aefe083e41"
+    },
+    {
+      "menu": "供电损耗与电能质量关联",
+      "key": "power-quality",
+      "status": "通过",
+      "scope": "异常与缺表分别拦截 → 后续日期恢复 → 归档导出 → 由表计重算线损率",
+      "sha256": "b3569bb65cb196d02a0ebd429db39869aef881cbe9bc13b5b5e5b78a7a991640"
+    },
+    {
+      "menu": "用能与运营指标耦合",
+      "key": "ops-coupling",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "c8f7e990753795ab6b80339267a51ab23d1355cd631e2bbe2f2af9f4b546793d"
+    },
+    {
+      "menu": "能耗基准与定额",
+      "key": "baseline-quota",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "211e0a950f27aac2bbbaf8120c4b6f8dbe278c10c0d99732a8500867e68fd5c9"
+    },
+    {
+      "menu": "跨线路能效对标",
+      "key": "benchmark",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "ea965fb5caec5f64d7ffaf8d88d7cd9f17a51f534bfc7b99bf02159c51ffe131"
+    },
+    {
+      "menu": "预警中心",
+      "key": "alarm-center",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "0ce884d2259e38b171d2252521043f394f47931a7906d74fd10aac9bd8e171cf"
+    },
+    {
+      "menu": "故障处置闭环",
+      "key": "fault-closure",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "0983c6725bd03259cdb7b9befe62f29e7c66313ec2d794afe55292e0e9085f3f"
+    },
+    {
+      "menu": "智能运维配置",
+      "key": "config-ops",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "1f527eb30010b9924fe98c32d0a62b4a94771ec98ca7aefcf29546b5f216dc79"
+    },
+    {
+      "menu": "指标与参数版本化",
+      "key": "config-metric",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "92406807b17de498590e292c54da6bd51b8cb06094443caccb60fd39bbdef0d9"
+    },
+    {
+      "menu": "碳排放因子参数化",
+      "key": "config-carbon",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "52599108fe617b34c18966204a7d5a035781b15510b36d463789bba060b5ff68"
+    },
+    {
+      "menu": "基准模型条件适配",
+      "key": "config-baseline",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "c3df9dffd6f166ce04e0e6b796566a9ac2e5ceb04c04c28b77bae1f7738ed7d7"
+    },
+    {
+      "menu": "接口状态监控",
+      "key": "interface-monitor",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "96b17bb779e3a1e4b34d5b4b74e7cf0e142bb934df0a1d091a028ecdfaee7e32"
+    },
+    {
+      "menu": "主题库子域",
+      "key": "theme-topics",
+      "status": "通过",
+      "scope": "异常或缺数 → 拒绝归档 → 通过样本复测 → 归档 → 刷新并读回下载证据",
+      "sha256": "ffb244b3b3b4fb9774d24b955778684935f1e0b49ba8edfcdf04010499d8c830"
+    }
+  ]
+}

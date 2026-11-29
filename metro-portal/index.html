@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="深圳地铁能源管理原型、子菜单模拟实验、跟练与源码下载。">
+  <title>深圳地铁能源管理门户</title>
+  <link rel="stylesheet" href="assets/portal.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <span class="masthead-name">深圳地铁能源管理</span>
+      <nav aria-label="主导航"><a href="index.html" aria-current="page">门户首页</a></nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="intro">
+      <h1>深圳地铁能源管理门户</h1>
+      <p>查看线网能源管理原型，按菜单运行模拟实验，复核计算结果并下载源码。</p>
+      <nav class="intro-links" aria-label="验证任务">
+        <a class="entry-link" href="#systems">按模块进入验证子系统</a>
+        <a class="entry-link" href="menu-labs/index.html">查看子菜单验证目录</a>
+        <a href="任务计划.md">任务计划与验收记录</a>
+      </nav>
+    </div>
+    <ul class="entries" aria-label="系统入口">
+      <li class="entry">
+        <div class="entry-preview overview-preview">
+          <img src="assets/net-overview.png" alt="原型平台的线网能耗总览界面" width="1780" height="1036">
+        </div>
+        <div class="entry-content">
+          <h2>原型平台</h2>
+          <p>从线网能耗总览进入，查看线路与分系统用能、表计管理、能源报告、建模分析和告警处置。</p>
+          <a class="entry-link" href="prototype/net-overview.html">进入原型平台</a>
+        </div>
+      </li>
+      <li class="entry">
+        <div class="entry-preview forecast-preview">
+          <img src="forecast-demo/reports/forecast/curve.png" alt="未来 24 小时负荷预测曲线、预测区间与预警阈值" width="1782" height="666">
+        </div>
+        <div class="entry-content">
+          <h2>负荷预测验证</h2>
+          <p>查看 24 小时负荷预测与削峰建议，按教程练习，并下载代码在本机复现一次训练和回测。</p>
+          <a class="entry-link" href="forecast-demo/index.html">进入负荷预测验证</a>
+        </div>
+      </li>
+      <li class="entry">
+        <div class="entry-preview diagnosis-preview">
+          <div><b>模拟冷站 · 11:45 时段</b><span>工况基准 <strong>142.0 kW</strong></span><span>实测功率 <strong>177.1 kW</strong></span><span>工况偏差 <strong>+24.7%</strong></span></div>
+        </div>
+        <div class="entry-content">
+          <h2>用能异常诊断验证</h2>
+          <p>追溯历史基准和五类成因，回放异常测点，完成核查、处置与复测，下载完整验证源码。</p>
+          <a class="entry-link" href="diagnosis-demo/index.html">进入用能异常诊断验证</a>
+        </div>
+      </li>
+      <li class="entry">
+        <div class="entry-preview diagnosis-preview">
+          <div><b>模拟冷站 · 年度节能核算</b><span>同比表观差额 <strong>28.61 万 kWh</strong></span><span>工况校正后净节能 <strong>20.39 万 kWh</strong></span></div>
+        </div>
+        <div class="entry-content">
+          <h2>节能评估与成效</h2>
+          <p>训练改造前基线，剥离气温、客流和行车影响，核对年度净节能量并生成复核报告。</p>
+          <a class="entry-link" href="savings-demo/index.html">进入节能评估与成效</a>
+        </div>
+      </li>
+      <li class="entry">
+        <div class="entry-preview diagnosis-preview">
+          <div><b>模拟设备健康台账</b><span>线路与设备 <strong>3 条线路 · 4 类设备</strong></span><span>验证项目 <strong>健康评分与剩余寿命</strong></span></div>
+        </div>
+        <div class="entry-content">
+          <h2>设备健康预测</h2>
+          <p>回放设备劣化趋势，估计距失效边界的时间，验证模型发布、预警核查与维修复测。</p>
+          <a class="entry-link" href="health-demo/index.html">进入设备健康预测</a>
+        </div>
+      </li>
+      <li class="entry">
+        <div class="entry-preview diagnosis-preview">
+          <div><b>模拟罗湖主变 · 高负荷对照</b><span>原始谐波与线损相关系数 <strong>0.996</strong></span><span>扣除同负荷基准后 <strong>−0.029</strong></span></div>
+        </div>
+        <div class="entry-content">
+          <h2>供电损耗与电能质量关联</h2>
+          <p>按分区重算线损，区分谐波、补偿反馈异常和高负荷共同变化，走通复核、复测与归档。</p>
+          <a class="entry-link" href="power-quality-demo/index.html">进入供电损耗验证</a>
+        </div>
+      </li>
+    </ul>
+    <section id="systems"><h2>按模块进入验证子系统</h2><!-- subsystem entries --></section>
+  </main>
+  <footer class="container footer">原型与验证项目均使用模拟数据。</footer>
+</body>
+</html>

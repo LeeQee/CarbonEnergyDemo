@@ -1,0 +1,10 @@
+{
+  "id": "forecast-demo",
+  "title": "负荷预测与削峰建议",
+  "description": "查看地铁负荷预测成品、削峰建议、跟练教程并下载最小训练验证代码。",
+  "entry": "index.html",
+  "report": "reports/forecast/forecast.html",
+  "tutorial": "tutorial.html",
+  "validation": "validation.html",
+  "trainingArchive": "downloads/forecast-training-kit.zip"
+}

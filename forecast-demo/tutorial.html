@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>跟练教程 · 地铁负荷预测演示</title>
+  <link rel="stylesheet" href="assets/module.css">
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="index.html">地铁负荷预测演示</a>
+    <nav aria-label="模块导航"><a href="reports/forecast/forecast.html">预测成品</a><a href="tutorial.html" aria-current="page">跟练教程</a><a href="validation.html">最小训练验证</a></nav>
+  </div></header>
+  <main class="wrap body-text">
+    <h1>从造数据到削峰建议</h1>
+    <p class="lead">先按四步各跑一次。每一步都有可打开的文件或报告，方便检查自己做到了哪。</p>
+    <ol class="steps"><li><a href="#data">造历史数据</a></li><li><a href="#train">训练模型</a></li><li><a href="#evaluate">回测评分</a></li><li><a href="#forecast">起报和生成建议</a></li></ol>
+
+    <section id="setup"><h2>准备环境</h2>
+      <p>下载并解压<a href="downloads/forecast-training-kit.zip" download>训练代码包</a>，用 PowerShell 进入包含 <code>demo.py</code> 的目录。以下命令使用 Python 3.12 或已安装的 <code>uv</code>。</p>
+      <pre><code>uv venv --python 3.12 .venv
+$demoPython = '.\.venv\Scripts\python.exe'
+uv pip install --link-mode copy --python $demoPython -r requirements.txt</code></pre>
+      <p>如果本机没有 <code>uv</code>，可以用 Python 自带的工具。</p>
+      <pre><code>py -3.12 -m venv .venv
+$demoPython = '.\.venv\Scripts\python.exe'
+&amp; $demoPython -m pip install -r requirements.txt</code></pre>
+    </section>
+    <section id="data"><h2>1. 造历史数据</h2>
+      <pre><code>&amp; $demoPython demo.py generate</code></pre>
+      <p>打开本地生成的 <code>data/metro_history.csv</code>，或<a href="downloads/metro-history.csv" download>下载相同样本</a>。每行是一个 15 分钟区间，时间是区间结束时刻。240 天共 23,040 行。</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">观察什么</th><th scope="col">怎么读</th></tr></thead><tbody>
+        <tr><td>负荷 kW 和电量 kWh</td><td>4,000 kW 持续 15 分钟，对应 1,000 kWh。模型预测 kW。</td></tr>
+        <tr><td>气温、湿度、客流</td><td>分别有预报和实测。用起报时已经发布的预报，实测用于事后对照。</td></tr>
+        <tr><td>班次、日型和检修</td><td>找一个工作日和一个周末，看看同一时刻的班次、客流和负荷怎样变。</td></tr>
+        <tr><td>数据质量</td><td><code>missing</code> 表示缺测，保留空值。空值不能当作零负荷。</td></tr>
+      </tbody></table></div>
+    </section>
+    <section id="train"><h2>2. 训练模型</h2>
+      <pre><code>&amp; $demoPython demo.py train</code></pre>
+      <p>想象在 16:30 做一道题，用此前的负荷和刚才已有的预报、计划，猜 17:30 的负荷。后来测到的值是这道题的答案。一次起报有 96 个不同提前量，模型学的是这些条件和负荷之间的关系。</p>
+      <p>按时间切成 70% 训练、15% 验证、15% 回测。模型写入 <code>models/full/lightgbm.txt</code>，<code>training.json</code> 保存训练日期和输入列。终端的验证误差表示平均差多少 kW。</p>
+    </section>
+    <section id="evaluate"><h2>3. 回测评分</h2>
+      <pre><code>&amp; $demoPython demo.py evaluate
+Invoke-Item .\outputs\full\evaluation.html</code></pre>
+      <p>先看提前 60 分钟的两行，比较“直接用上周同期”和 LightGBM 的误差，再看模型漏掉了多少次越限。可以打开<a href="reports/evaluation.html">已跑好的回测</a>作参考。想拆分天气、客流和计划的影响，可以再跑一组对照。</p>
+      <pre><code>&amp; $demoPython demo.py train --inputs load-only
+&amp; $demoPython demo.py evaluate --inputs load-only</code></pre>
+      <p>对照组只保留历史负荷和日历。<a href="reports/load-only/evaluation.html">查看对照组成品</a>。</p>
+    </section>
+    <section id="forecast"><h2>4. 起报和生成建议</h2>
+      <pre><code>&amp; $demoPython demo.py forecast</code></pre>
+      <p>打开终端输出的 <code>forecast.html</code>。绿线是预测，浅绿色区间表示不确定性。点预测越限后，规则检查准备时间、可调容量和转入时段余量，满足条件才给出待确认的移峰建议。</p>
+      <p>选同一个起报时刻，每次只改一个参数。以下是默认数据选中的时刻。</p>
+      <pre><code>$issueTime = '2026-10-26 15:30'
+&amp; $demoPython demo.py forecast --at $issueTime
+&amp; $demoPython demo.py forecast --at $issueTime --temperature-delta 4
+&amp; $demoPython demo.py forecast --at $issueTime --passengers-pct 15
+&amp; $demoPython demo.py forecast --at $issueTime --flex-kw 0</code></pre>
+      <div class="actions"><a href="reports/forecast/forecast.html">默认场景</a><a href="reports/hot/forecast.html">气温 +4°C</a><a href="reports/busy/forecast.html">预计客流 +15%</a><a href="reports/no-flex/forecast.html">无可调负荷</a></div>
+      <div class="note"><p>重点对照默认与无可调负荷场景。预测曲线一样，建议会退为预警待核查。前者检验的是预测能力，后者还取决于现场有没有可行措施。</p></div>
+      <p>命令细节和完整字段说明见<a href="training/README.md">训练项目 README</a>。</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">返回模块首页</a></footer>
+</body>
+</html>

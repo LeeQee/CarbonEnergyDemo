@@ -1,0 +1,20 @@
+{
+  "source_start": "2026-10-26 17:00:00",
+  "source_end": "2026-10-26 17:15:00",
+  "forecast_kw": 5903.4,
+  "upper_kw": 6215.0,
+  "threshold_kw": 5750.0,
+  "notice_min": 90,
+  "status": "移峰建议待人工确认",
+  "action": "推迟已批准可延后的非关键测试负荷",
+  "move_kw": 520,
+  "shifted_kwh": 130.0,
+  "estimated_saved_kwh": 0,
+  "source_after_kw": 5383.4,
+  "source_upper_after_kw": 5695.0,
+  "receiving_start": "2026-10-26 19:15:00",
+  "receiving_end": "2026-10-26 19:30:00",
+  "receiving_after_kw": 5302.7,
+  "receiving_upper_after_kw": 5614.3,
+  "message": "10-26 17:00–17:15，预测 5903 kW，区间上沿 6215 kW，阈值 5750 kW。建议将 520 kW 延后到 10-26 19:15–19:30。预计原时段降至 5383.4 kW，转入时段升至 5302.7 kW。两处区间上沿均留出至少 50 kW 余量。移峰电量 130 kWh，假设总用电量不变。由线路人员确认，Demo 仅生成建议。"
+}

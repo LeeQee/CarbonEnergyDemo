@@ -1,0 +1,15 @@
+<section><h2>1. 选择样本，核对口径</h2><p id="basis"></p>
+        <label>模拟场景 <select id="fixture"></select></label>
+        <label for="input">输入数据（可编辑 JSON）</label><textarea id="input" rows="9" spellcheck="false"></textarea>
+        <button type="button" class="primary" id="compute">重算当前输入</button>
+        <div id="result" aria-live="polite"></div>
+      </section>
+      <section><h2>2. 核查并复测</h2><p id="action"></p>
+        <label for="note">复核依据</label><textarea id="note" rows="2" placeholder="记录复测前的发现与处理依据"></textarea>
+        <div class="toolbar"><button type="button" id="review">记录复核</button><button type="button" id="retest" disabled>按当前输入复测</button><button type="button" id="archive" disabled>通过并归档</button><button type="button" id="export" disabled>导出证据</button></div>
+        <details><summary>复核与复测记录</summary><ul id="log"></ul></details>
+        <p role="status" id="message"></p>
+      </section>
+      <section><h2>3. 把口径交给开发</h2><p>先看样本字段与公式，再复现下面的预置场景。源码包解压后运行 <code>node verify.mjs</code>，每个场景会比对实际输出与预期。</p>
+        <div class="scroll"><table><thead><tr><th>场景</th><th>预期</th><th>自动校验</th></tr></thead><tbody id="tests"></tbody></table></div>
+      </section>

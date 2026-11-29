@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>最小训练验证 · 地铁负荷预测演示</title>
+  <link rel="stylesheet" href="assets/module.css">
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="index.html">地铁负荷预测演示</a>
+    <nav aria-label="模块导航"><a href="reports/forecast/forecast.html">预测成品</a><a href="tutorial.html">跟练教程</a><a href="validation.html" aria-current="page">最小训练验证</a></nav>
+  </div></header>
+  <main class="wrap body-text">
+    <h1>最小训练验证</h1>
+    <p class="lead">用一条命令复现合成数据生成、LightGBM 训练、历史回测和未来 24 小时预测，并检查产物。预览可以直接在浏览器看，训练在本机终端运行。</p>
+    <div class="actions cover-actions"><a class="action" href="downloads/forecast-training-kit.zip" download>下载训练代码 ZIP</a><a href="training/README.md">项目 README</a><a href="reports/training-run.txt">查看实际运行日志</a></div>
+    <section><h2>一条命令复现</h2>
+      <p>解压训练包，在包含 <code>verify.py</code> 的目录按<a href="tutorial.html#setup">教程准备环境</a>，然后执行：</p>
+      <pre><code>&amp; $demoPython verify.py</code></pre>
+      <p>脚本会重新生成默认样本并训练，适合在新解压的练习目录里执行。成功时终端会打印「验证通过」，本地报告写到 <code>outputs/full/</code>。</p>
+      <ul><li>样本有 23,040 行，缺测保留为空值，训练和测试按日期分开。</li><li>模型能从磁盘重新读取，回测同时包含基线和 LightGBM。</li><li>报告包含 96 个预测点，预测值处于其预测区间内。</li><li>有可行措施时检查移峰电量和两端余量。把可调容量清零后，预测不变，建议退回预警。</li></ul>
+    </section>
+    <section><h2>如何读这次结果</h2>
+      <div class="table-wrap"><table><thead><tr><th scope="col">提前 60 分钟</th><th scope="col">平均百分比误差</th><th scope="col">越限漏报</th><th scope="col">越限误报</th></tr></thead><tbody>
+        <tr><td>上周同期</td><td>7.84%</td><td>46</td><td>79</td></tr>
+        <tr><td>LightGBM · 负荷和日历</td><td>6.20%</td><td>23</td><td>102</td></tr>
+        <tr><td>LightGBM · 完整输入</td><td>4.64%</td><td>46</td><td>28</td></tr>
+      </tbody></table></div>
+      <p>加入天气、客流和班次后，平均误差和误报下降，但漏报没有同步下降。选模型时还要看超限预警的取舍。<a href="reports/evaluation.html">查看完整回测</a> · <a href="reports/load-only/evaluation.html">查看负荷与日历对照组</a></p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">返回模块首页</a></footer>
+</body>
+</html>

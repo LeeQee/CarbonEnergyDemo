@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设备健康预测 · 深圳地铁能源管理</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap brand"><strong>深圳地铁能源管理</strong><a id="portal" href="../index.html">门户首页</a></div></header>
+<main class="wrap"><h1>设备健康预测</h1><p class="subtitle">回放设备测点，查看健康度、预计剩余天数和预警依据，跟踪检修后的复测结果。</p>
+<nav aria-label="模块导航"><a href="#desk">健康工作台</a><a href="#center">中心训练与发布</a><a href="#guide">跟练教程</a><a href="#tests">功能验证与源码</a></nav>
+<section id="desk"><div id="kpis" class="kpis"></div>
+<div class="layout"><section class="panel"><h2>设备台账</h2><p class="hint">三条模拟线路 · 选择设备查看详情</p><label>筛选线路 <select id="filter"></select></label>
+<div class="scroll" id="devices"></div></section>
+<article class="panel"><div class="head"><div><small id="identity"></small><h2 id="name"></h2></div><span id="risk"></span></div>
+<label>回放情景 <select id="scenario"></select></label>
+<div class="summary"><div>当前健康度<b id="score"></b></div><div>预计距失效边界<b id="remaining"></b></div></div>
+<h3>健康度趋势</h3><p class="hint">各月最后一个可见日 · 虚线为演示预警线 60 分</p><div id="chart"></div>
+<div class="play"><label for="day">回放日期</label><input type="range" id="day" min="3" max="365" value="365"><output id="date"></output></div>
+<h3>预测依据</h3><p id="basis"></p><div id="evidence" class="scroll"></div><p id="advice" class="callout"></p>
+<details><summary>查看基准、寿命公式与原始数据</summary><p id="formula"></p><button id="csv">下载当前回放 CSV</button></details></article></div>
+<section class="panel"><div class="head"><h2>核查、处置与复测</h2><small>记录保存在当前浏览器</small></div><div id="work"></div></section></section>
+<section id="center" class="panel reading" hidden><h2>中心训练与线路发布</h2><p>每类设备单独学习正常基准和劣化幅度，合并同类设备的三线样本。工作台按设备所属线路读取已发布的模型。</p>
+<div class="tools"><button id="train" class="primary">训练候选模型 H2 并回测</button><button id="samples">下载训练样本与标签 JSON</button></div>
+<div id="candidate" aria-live="polite"></div><h3>线路当前模型</h3><div id="versions"></div><div id="release"></div></section>
+<section id="guide" class="panel reading" hidden><h2>从一个测点到一张预警工单</h2>
+<ol><li><h3>先约定设备和终点</h3><p>以模拟一线变压器为例。台账把线路、站点、设备和测点关联起来。演示用合成的功能失效日作寿命终点。现场要和设备专业人员一起定义具体失效模式、事件日期及检修换件边界。</p></li>
+<li><h3>造三份相互独立的数据</h3><p>中心训练用过去设备的日测点、已确认健康的前 25 天和终点记录。回测使用另一批设备及后续日期。在役工作台另有 12 台设备一年的数据。有些历史设备只观察到中途，保留有效健康记录，终点留空。</p></li>
+<li><h3>算出相同工况下应该读到的数</h3><p>用健康样本拟合“正常值 = 常数 + 负载系数 × 负载率 + 环境系数 × 环境温度”。再比较两个实测信号分别偏离基准多少，除以同类历史设备到终点时的典型偏离幅度。打开工作台的预测依据，对照实测、基准和比例。</p><button data-case="load">试高负载稳定</button></li>
+<li><h3>把偏离换成健康度和剩余时间</h3><p>假设两个信号的平均劣化比例为 0.8，单日健康度是 100 − 50 × 0.8 = 60 分。若最近 21 天每天增加 0.01，达到 1.0 的原始估计还有 20 天。训练样本用于校正典型天数偏差。进度条可拖回较早日期，只用当时已经观测到的数据重算。</p><button data-case="wear">试持续劣化</button> <button data-case="spike">试单日异常</button></li>
+<li><h3>核对一次预测是否说对了</h3><p>中心页用 60 台独立设备回测。寿命误差按有真实终点且成功估计的窗口计算，同时报告覆盖率。30 天事件命中要求在观察日之后的 30 天内确实到达终点。看误报和漏报个数，再决定模型能否发布。</p><a href="#center">打开中心训练与发布</a></li>
+<li><h3>在模拟线路试用模型</h3><p>训练 H2、选择一条线路发布，再回到台账查看版本。同一条样例在 H1、H2 下可能只差一两天。对比参数和回测成绩后，也可以回到 H1。</p></li>
+<li><h3>跟完一张工单</h3><p>选择持续劣化，回到最新日，登记现场核查依据与处置动作。先选“问题仍在”复测，观察工单退回；再登记第二次处理，选择“恢复稳定”。连续三个新日读数均有效且达到 80 分才关闭。可下载含复测读数和模型版本的记录。</p></li></ol>
+<a href="README.md">开发交接说明与验收口径</a></section>
+<section id="tests" class="panel reading" hidden><h2>功能验证与源码</h2><p>在浏览器和命令行运行同一套检查，覆盖工况校正、跨设备回测、版本发布、异常分支和复测归档。</p><div class="tools"><button id="run" class="primary">运行全部验证</button><a href="downloads/health-source.zip" download>下载完整源码 ZIP</a></div><div id="checks" aria-live="polite"></div></section>
+</main><script type="module" src="app.mjs"></script></body></html>

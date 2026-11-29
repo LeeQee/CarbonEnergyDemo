@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>回测成绩单</title>
+<style>body{font:16px/1.65 system-ui,'Microsoft YaHei',sans-serif;color:#162c34;background:#f4f8f7;margin:0}
+main{max-width:1120px;margin:35px auto;padding:0 22px}h1{line-height:1.2}.tag{font-size:14px;color:#086757}
+table{border-collapse:collapse;background:white;width:100%;margin:24px 0}th,td{text-align:right;padding:9px 12px;border-bottom:1px solid #dce6e5;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}th{background:#e3f0ec}figure{margin:16px 0}img{max-width:100%}a{color:#075f53}.links{padding:14px 0}</style>
+<main><p><a href="../../index.html">返回负荷预测模块</a></p><p class="tag">地铁负荷预测教学 Demo · 合成数据</p><h1>回测成绩单</h1><p>模型：load-only。测试区间：2026-10-22 00:00:00 至 2026-11-26 23:45:00（北京时区）。预警阈值：5750 kW。</p><div role="region" aria-label="回测指标" tabindex="0" style="overflow-x:auto"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>提前分钟</th>
+      <th>方法</th>
+      <th>样本</th>
+      <th>MAE kW</th>
+      <th>MAPE %</th>
+      <th>真实越限</th>
+      <th>漏报</th>
+      <th>误报</th>
+      <th>区间实际覆盖 %</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>15</td>
+      <td>上周同期</td>
+      <td>3307</td>
+      <td>248.0</td>
+      <td>7.84</td>
+      <td>298</td>
+      <td>46</td>
+      <td>79</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>LightGBM</td>
+      <td>3307</td>
+      <td>202.8</td>
+      <td>6.10</td>
+      <td>298</td>
+      <td>25</td>
+      <td>98</td>
+      <td>92.3</td>
+    </tr>
+    <tr>
+      <td>30</td>
+      <td>上周同期</td>
+      <td>3307</td>
+      <td>248.1</td>
+      <td>7.85</td>
+      <td>298</td>
+      <td>46</td>
+      <td>79</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>30</td>
+      <td>LightGBM</td>
+      <td>3307</td>
+      <td>202.7</td>
+      <td>6.13</td>
+      <td>298</td>
+      <td>24</td>
+      <td>94</td>
+      <td>92.4</td>
+    </tr>
+    <tr>
+      <td>60</td>
+      <td>上周同期</td>
+      <td>3307</td>
+      <td>247.9</td>
+      <td>7.84</td>
+      <td>298</td>
+      <td>46</td>
+      <td>79</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>60</td>
+      <td>LightGBM</td>
+      <td>3307</td>
+      <td>204.2</td>
+      <td>6.20</td>
+      <td>298</td>
+      <td>23</td>
+      <td>102</td>
+      <td>91.7</td>
+    </tr>
+    <tr>
+      <td>180</td>
+      <td>上周同期</td>
+      <td>3307</td>
+      <td>248.3</td>
+      <td>7.87</td>
+      <td>298</td>
+      <td>46</td>
+      <td>79</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>180</td>
+      <td>LightGBM</td>
+      <td>3307</td>
+      <td>210.1</td>
+      <td>6.51</td>
+      <td>298</td>
+      <td>31</td>
+      <td>86</td>
+      <td>90.9</td>
+    </tr>
+    <tr>
+      <td>1440</td>
+      <td>上周同期</td>
+      <td>3305</td>
+      <td>240.2</td>
+      <td>7.68</td>
+      <td>290</td>
+      <td>44</td>
+      <td>79</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>1440</td>
+      <td>LightGBM</td>
+      <td>3305</td>
+      <td>223.1</td>
+      <td>6.94</td>
+      <td>290</td>
+      <td>24</td>
+      <td>97</td>
+      <td>90.1</td>
+    </tr>
+  </tbody>
+</table></div><p>MAE 是平均差多少 kW，MAPE 是平均差百分之几，越低越好。</p><p>漏报和误报按点预测与阈值判断，一行代表一个目标时点和提前量。预测区间用验证集误差校准，实际覆盖率在独立测试集计算。</p><p>这里模拟了负荷与天气、班次和客流的关系。分数只验证流程与这批合成数据，不能用于生产验收。</p><div class="links"><a href="metrics.csv">下载指标 CSV</a> · <a href="backtest_short.csv">查看短期逐点回放 CSV</a></div></main></html>

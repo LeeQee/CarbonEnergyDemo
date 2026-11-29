@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>未来 24 小时负荷预测</title>
+<style>body{font:16px/1.65 system-ui,'Microsoft YaHei',sans-serif;color:#162c34;background:#f4f8f7;margin:0}
+main{max-width:1120px;margin:35px auto;padding:0 22px}h1{line-height:1.2}.tag{font-size:14px;color:#086757}
+table{border-collapse:collapse;background:white;width:100%;margin:24px 0}th,td{text-align:right;padding:9px 12px;border-bottom:1px solid #dce6e5;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}th{background:#e3f0ec}figure{margin:16px 0}img{max-width:100%}a{color:#075f53}.links{padding:14px 0}</style>
+<main><p><a href="../../index.html">返回负荷预测模块</a></p><p class="tag">地铁负荷预测教学 Demo · 合成数据</p><h1>未来 24 小时负荷预测</h1><p>2026-10-26 15:30 起报（北京时间），每 15 分钟一个预测点，共 96 个。 模型输入：full，气温预报调整：+4 °C，预计客流调整：+0%。</p><figure><img src="curve.png" alt="未来 24 小时预测曲线和阈值"></figure><p>预警待核查。10-26 16:30–16:45，预测 5889 kW，区间上沿 6200 kW，阈值 5750 kW。按 50 kW 余量校验后，当前可调容量或可转入时段不足。请线路人员核查，暂无可执行措施。</p><p>这是改变预报输入后的假设情景，原始实测不作为这一情景的答案。</p><p>无指定时间时，Demo 优先选能展示移峰规则的样本。回测成绩使用完整测试区间。</p><div class="links"><a href="forecast.csv">预测数据 CSV</a> · <a href="advice.json">建议数据 JSON</a> · <a href="../evaluation.html">回测成绩单</a></div></main></html>

@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>供电损耗与电能质量关联</title><link rel="stylesheet" href="style.css"></head><body>
+<header><strong>深圳地铁能源管理</strong><a href="../index.html" id="portal">返回门户</a><a href="downloads/power-quality-source.zip" download>下载验证源码</a></header>
+<main><h1>供电损耗与电能质量关联</h1><p>同一段线路少了多少电？把相同负荷下的正常损耗扣掉，再看电能质量和设备反馈能解释什么。</p>
+<section class="toolbar"><label>模拟分区 <select id="zone"></select></label><label>回放工况 <select id="scene"></select></label><button id="csv">导出原始计量 CSV</button></section>
+<div class="grid" id="metrics"></div>
+<section><h2>分区对照</h2><p class="muted">同一工况 · 每区回放两天 · 线损率按电量加权</p><div class="scroll" id="regions"></div></section>
+<div class="grid"><article><h2>电压谐波与线损率</h2><canvas id="scatter" width="700" height="280" aria-label="横轴为电压谐波 THDu，纵轴为线损率"></canvas><small>绿色为补偿反馈正常，橙色为反馈异常。每一个点代表 15 分钟。</small></article><article><h2>同负荷复核</h2><div id="assessment"></div></article></div>
+<details><summary>逐笔核对电表与基准</summary><div class="scroll" id="samples"></div></details>
+<section><h2>处置与复测</h2><p>记录核查依据，选择治理后的模拟工况。系统用独立两天的表计重新判断，复测通过后可归档。</p><label>核查记录<textarea id="note" placeholder="例如，已核对上下游表计时钟和补偿装置反馈。"></textarea></label><div class="toolbar"><button id="review">记录复核</button><label>复测工况 <select id="next"><option value="normal">治理后恢复</option><option value="same">保持原工况</option><option value="gap">复测缺表</option></select></label><button id="retest">执行复测</button><button id="close">归档</button><button id="evidence">下载闭环记录 JSON</button></div><p id="log" aria-live="polite"></p></section>
+<section><h2>产品经理跟练</h2><ol><li>选罗湖主变、无功补偿反馈异常。展开逐笔明细，用进口减两路出口，除以进口，复算一个时段的损耗率。</li><li>从正常的 14 天取数，按分区和相同负荷档，求每档平均线损率作为基准。查看独立正常两天的平均绝对误差。</li><li>切换“高负荷共同变化”。比较原始相关系数和扣除同负荷基准后的相关系数，观察同涨同落如何消失。</li><li>换成“下游计量缺失”，核对排除数。回到异常案例，填写复核记录，先原工况复测，再恢复复测，最后归档。</li><li>下载源码，运行 <code>node verify.mjs</code> 验收反例，运行 <code>node demo.mjs</code> 重放所有分区。字段清单和接入步骤见 <a href="README.md">开发说明</a>。</li></ol></section></main><script type="module" src="app.mjs"></script></body></html>

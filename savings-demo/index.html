@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>节能评估与成效 · 深圳地铁能源管理</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap brand"><strong>深圳地铁能源管理</strong><a id="portal" href="../index.html">门户首页</a></div></header>
+<main class="wrap"><h1>节能评估与成效</h1><p class="subtitle">用模拟分表数据重算一年的节能量，追溯客流、气温与行车变化对结果的影响。</p>
+<nav aria-label="评估模块"><a href="#desk">成效工作台</a><a href="#guide">跟练与开发路径</a><a href="#tests">功能验证与源码</a></nav>
+<section id="desk">
+<div class="controls"><label>改造项目<select id="project"></select></label><label>回放情景<select id="scenario"></select></label><div class="period">报告期 <b>2025.11 — 2026.10</b></div></div>
+<div id="boundary"></div><div id="blocked" class="panel" hidden></div>
+<div id="result"><div class="kpis" id="kpis"></div>
+<div class="pair"><section class="panel"><div class="head"><h2>月度用电对比</h2><span>万 kWh</span></div>
+<div class="legend"><i></i>校正基线 <i></i>报告期实测</div><div class="chart" id="bars"></div>
+<p class="hint">选择月份，查看当月的原始电量和计算明细。</p><div id="monthDetail" aria-live="polite"></div></section>
+<section class="panel"><div class="head"><h2>节能量归因</h2><span>全年 · kWh</span></div><div id="bridge"></div><p id="finding"></p></section></div>
+<details class="panel"><summary>基线怎么训练，数字从哪里来</summary><div id="model"></div>
+<button id="raw">下载两年原始日数据 CSV</button> <button id="trace">下载逐日归因 CSV</button></details>
+<details class="panel"><summary>实施前的节能潜力试算</summary><p>假设措施能按比例减少报告工况下的用电，调整预期节电率，比较预算与核算结果。</p>
+<label>预期节电率 <input id="potentialRate" type="range" min="0" max="25" step="1" value="10"> <output id="potential"></output></label></details>
+</div>
+<section class="panel"><div class="head"><h2>项目清单</h2><span>同一回放情景 · 独立分表</span></div><div class="scroll" id="projects"></div><p id="aggregate" class="hint"></p></section>
+<section class="panel"><div class="head"><h2>核查与报告</h2><span>记录保存在当前浏览器</span></div><div id="audit"></div></section></section>
+<section id="guide" class="reading panel" hidden><h2>从措施实施到成效复核</h2>
+<ol class="steps">
+<li><h3>先圈定要验的设备</h3><p>以 A 站冷站为例，群控优化于 2025 年 11 月 1 日投入运行。只看冷站进线表 A-CH-01，年度目标 155,000 kWh。B 站风机有独立分表。规定一个边界只汇总一次，先确认同一边界同期只有这项措施。</p></li>
+<li><h3>准备改造前后的日数据</h3><p>前一年和后一年各 365 天，每天准备分表电量、日均气温、进站客流和列车开行数。展开工作台的基线明细，可以下载原始表。配对键为同一分表和上年同月同日。缺一天、同一天出现两次或分表口径改变，都要先补证。</p></li>
+<li><h3>先让模型认识旧设备</h3><p>用改造前的前 300 天学习气温、客流、行车对电量的影响，留后 65 天检验。比如客流每少一千人，模型估计旧设备少用多少电。把日均温超过 20°C 的部分当作制冷需求指标。模型系数在报告期固定。</p></li>
+<li><h3>手算一次外部因素剥离</h3><p>假设去年同日用 1,000 度，今年用 850 度，表面少用 150 度。如果客流下降本应少用 60 度，天气转热本应多用 20 度，行车不变，那么校正基线是 960 度，措施净节能是 110 度，净节能率为 110 ÷ 960 ≈ 11.46%。打开逐日归因表，可以在任意一行重复这项计算。</p></li>
+<li><h3>用对照情景检查解释是否站得住</h3><p>依次试“客流减少，未实施改造”和“运营增量掩盖节能”。前者模拟没有措施也能少用电，后者模拟总用电上升但措施确实节电。再试“改造后能耗反弹”，观察负节能量如何保留。</p><button data-demo="quiet">回放无改造对照</button> <button data-demo="growth">回放运营增量</button></li>
+<li><h3>补证、复核、归档</h3><p>试“报告期缺表”，查看拦截日期，载入核对后的模拟分表后重算。填写核查依据，先退回补证，再补充说明并完成复核。导出的报告保留模型版本、月度数据和核查记录。核算正确与项目达到目标是两个独立结论。</p><button data-demo="missing">练习缺表补证</button></li>
+<li><h3>交给研发独立复现</h3><p>打开“功能验证与源码”，一键比对模拟真值。源码包解压后运行 <code>node verify.mjs</code>。验收既看非零真值的相对误差，也看零效果、负效果、缺测和重复汇总是否走对分支。</p><a href="README.md">开发交接说明与字段字典</a></li>
+</ol></section>
+<section id="tests" class="reading panel" hidden><h2>功能验证与源码</h2><p>数据生成器单独保留注入的节能量，估算程序只读原始测点。此处打开真值，比对估算误差和异常处理结果。</p>
+<button id="run" class="primary">运行全部验证</button> <a href="downloads/savings-source.zip" download>下载完整源码 ZIP</a><div id="checks" aria-live="polite"></div></section>
+</main><script type="module" src="app.mjs"></script></body></html>

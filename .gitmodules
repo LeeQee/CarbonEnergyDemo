@@ -1,0 +1,3 @@
+[submodule "CarbonEnergyManagement"]
+	path = nocc/原型/CarbonEnergyManagement
+	url = https://github.com/LeeQee/CarbonEnergyManagement.git

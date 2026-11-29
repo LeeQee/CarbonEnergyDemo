@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>负荷预测与削峰建议</title>
+  <link rel="stylesheet" href="assets/module.css">
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="index.html" aria-current="page">地铁负荷预测演示</a>
+    <nav aria-label="模块导航"><a href="reports/forecast/forecast.html">预测成品</a><a href="tutorial.html">跟练教程</a><a href="validation.html">最小训练验证</a></nav>
+  </div></header>
+  <main class="wrap">
+    <h1>负荷预测与削峰建议</h1>
+    <p class="lead">查看一条虚拟地铁线路的未来 24 小时预测，了解为什么会触发削峰建议，再用相同的合成数据亲手训练和验证一次。</p>
+    <div class="actions cover-actions">
+      <a class="action" href="reports/forecast/forecast.html">查看预测与建议</a>
+      <a href="reports/evaluation.html">查看回测成绩单</a>
+    </div>
+    <figure class="preview">
+      <a href="reports/forecast/forecast.html"><img src="reports/forecast/curve.png" alt="打开 24 小时预测报告，查看实测、预测区间和预警阈值" width="1782" height="666"></a>
+      <figcaption>虚拟线路 DEMO-01 · 每 15 分钟一个预测点 · 合成数据</figcaption>
+    </figure>
+    <section class="entry" aria-labelledby="practice-heading">
+      <div><h2 id="practice-heading">按步骤跟练</h2><p>从造数据、训练到回测和生成建议。还能对照升温、增客和无可调负荷三个场景。</p></div>
+      <a href="tutorial.html">打开跟练教程</a>
+    </section>
+    <section class="entry" aria-labelledby="training-heading">
+      <div><h2 id="training-heading">跑一次最小训练验证</h2><p>下载独立 Python 代码，在本机复现一次真实训练，检查模型、回测表和预测报告是否生成。</p></div>
+      <a href="validation.html">查看训练与验证</a>
+    </section>
+  </main>
+  <footer class="wrap">使用合成数据教学。回测成绩和建议用于验证流程，不能代表客户线路表现。</footer>
+</body>
+</html>
