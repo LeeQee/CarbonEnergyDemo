@@ -1,0 +1,6 @@
+# Office 工具临时锁目录（不纳入版本库）
+.qoder-office-docx-locks/
+
+# OS / 编辑器杂项
+Thumbs.db
+.DS_Store

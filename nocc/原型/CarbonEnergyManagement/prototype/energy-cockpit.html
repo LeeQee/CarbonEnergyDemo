@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>能源驾驶舱 · 能源监控 · xxx地铁能源管理平台</title>
+  <link rel="stylesheet" href="assets/app.css">
+  <style>
+    /* 驾驶舱全屏深色科技大屏 */
+    body[data-page="energy-cockpit"] {
+      background-color: #060D1A;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 50% 0%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 85% 95%, rgba(6, 182, 212, 0.12), transparent 60%),
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+    body[data-page="energy-cockpit"] .content { padding: 12px; gap: 12px; }
+    .cockpit { display: grid; grid-template-columns: 276px 1fr 276px; gap: 12px; flex: 1 0 auto; min-height: 480px; }
+    .ck-panel {
+      position: relative;
+      background-color: #09172A;
+      background-image:
+        radial-gradient(ellipse 90% 40% at 50% 0%, rgba(16, 185, 129, 0.14), transparent 65%),
+        radial-gradient(ellipse 80% 35% at 50% 100%, rgba(6, 182, 212, 0.10), transparent 65%),
+        radial-gradient(rgba(56, 189, 248, 0.085) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 16px 16px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 12px;
+      padding: 12px 13px;
+      display: flex; flex-direction: column; gap: 10px;
+      color: #D7E3F4;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(56, 189, 248, 0.15);
+      animation: cardEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .ck-panel::before {
+      content: "";
+      position: absolute; top: 0; left: 14px; right: 14px; height: 2px;
+      background: linear-gradient(90deg, transparent, #10B981, #06B6D4, transparent);
+      opacity: 0.85;
+    }
+    .ck-panel-head {
+      display: flex; align-items: center; gap: 7px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+    }
+    .ck-panel-head .ck-tag {
+      margin-left: auto; font-size: 10.5px; font-family: var(--font-data);
+      color: #67E8F9; background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.25); border-radius: 999px; padding: 1px 8px;
+    }
+    .ck-panel h3 { margin: 0; font-size: 13px; font-weight: 600; color: #A8C7E8; display: flex; align-items: center; gap: 7px; letter-spacing: 0.6px; }
+    .ck-panel h3 .icon { color: #34D399; }
+    .ck-panel h3 .meta { margin-left: auto; font-size: 11px; color: #5E7A9E; font-weight: 400; }
+    .ck-kpi { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+    .ck-kpi .kk {
+      position: relative; overflow: hidden;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.05));
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 9px; padding: 9px 11px;
+      transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+    .ck-kpi .kk::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, #10B981, #22D3EE);
+      opacity: 0.8;
+    }
+    .ck-kpi .kk:hover { border-color: #34D399; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(16, 185, 129, 0.18); }
+    .ck-kpi .kk .k-v { font-family: var(--font-data); font-size: 18px; font-weight: 700; color: #4ADE80; font-variant-numeric: tabular-nums; text-shadow: 0 0 12px rgba(74, 222, 128, 0.32); transition: color 220ms ease; line-height: 1.2; }
+    .ck-kpi .kk .k-l { font-size: 11px; color: #9FB6D4; display: flex; align-items: center; gap: 4px; margin-bottom: 2px; }
+    .ck-kpi .kk .k-s { font-size: 10px; color: #6E91B8; margin-top: 3px; font-family: var(--font-data); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ck-view-switch { display: flex; gap: 4px; flex-wrap: wrap; }
+    .ck-view-switch button { border: 1px solid rgba(56, 189, 248, 0.25); background: rgba(15, 34, 56, 0.55); color: #9FB6D4; border-radius: 6px; padding: 4px 11px; font-size: 12px; cursor: pointer; transition: all 160ms ease; }
+    .ck-view-switch button:hover { border-color: #34D399; color: #E2F8F5; }
+    .ck-view-switch button.active { background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(6, 182, 212, 0.2)); border-color: #34D399; color: #4ADE80; font-weight: 600; box-shadow: 0 0 12px rgba(16, 185, 129, 0.28); }
+    #ck-scene { position: relative; flex: 1; min-height: 440px; border-radius: 0 0 11px 11px; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, #0F2744 0%, #06101E 74%); cursor: grab; }
+    #ck-scene:active { cursor: grabbing; }
+    #ck-scene canvas { display: block; width: 100%; height: 100%; }
+    #ck-scene .ck-fallback { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; }
+    #ck-scene .ck-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #9FB6D4; font-size: 13px; }
+    .ck-scene-hud { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; z-index: 4; flex-wrap: wrap; }
+    .ck-scene-legend { display: flex; align-items: center; gap: 10px; padding: 5px 11px; border-radius: 999px; background: rgba(7, 18, 34, 0.78); backdrop-filter: blur(8px); border: 1px solid rgba(56, 189, 248, 0.22); font-size: 11px; color: #A8C7E8; pointer-events: auto; }
+    .ck-scene-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .ck-scene-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .ck-scene-ctrl { display: flex; align-items: center; gap: 6px; pointer-events: auto; }
+    .ck-scene-ctrl button, .ck-mini-btn { border: 1px solid rgba(56, 189, 248, 0.28); background: rgba(7, 18, 34, 0.8); backdrop-filter: blur(8px); color: #A8C7E8; border-radius: 6px; padding: 4px 9px; font-size: 11px; cursor: pointer; transition: all 150ms ease; display: inline-flex; align-items: center; gap: 4px; }
+    .ck-scene-ctrl button:hover, .ck-scene-ctrl button.on, .ck-mini-btn:hover, .ck-mini-btn.on { border-color: #34D399; color: #4ADE80; background: rgba(16, 185, 129, 0.16); }
+    .ck-bottom { display: grid; grid-template-columns: 8fr 4fr; gap: 12px; }
+    .ck-tip { color: #5E7A9E; }
+    .ck-tip .tip-icon { color: #5E7A9E; }
+    .ck-tip .tip-bubble { background: #0D1B2E; border-color: #1E3A5F; color: #D7E3F4; }
+    .ck-tip .tip-bubble .tb-formula { color: #4ADE80; background: rgba(5,150,105,0.12); }
+    .ck-gauge-row { display: flex; flex-direction: column; gap: 10px; }
+    .ck-gauge-card {
+      position: relative;
+      background:
+        radial-gradient(ellipse 80% 65% at 50% 42%, rgba(16, 62, 92, 0.52) 0%, rgba(9, 25, 46, 0.78) 76%),
+        linear-gradient(180deg, rgba(16, 185, 129, 0.06), rgba(6, 182, 212, 0.04));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 10px;
+      padding: 8px 10px 9px;
+      box-shadow: inset 0 1px 0 rgba(125, 211, 252, 0.14);
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .ck-gauge-card:hover { border-color: rgba(52, 211, 153, 0.45); box-shadow: 0 4px 18px rgba(6, 182, 212, 0.14), inset 0 1px 0 rgba(125, 211, 252, 0.2); }
+    .ck-gauge-card::before, .ck-gauge-card::after, .ck-sub-block::before, .ck-sub-block::after {
+      content: ""; position: absolute; width: 9px; height: 9px; pointer-events: none;
+    }
+    .ck-gauge-card::before, .ck-sub-block::before { top: -1px; left: -1px; border-top: 2px solid #34D399; border-left: 2px solid #34D399; border-radius: 10px 0 0 0; }
+    .ck-gauge-card::after, .ck-sub-block::after { bottom: -1px; right: -1px; border-bottom: 2px solid #22D3EE; border-right: 2px solid #22D3EE; border-radius: 0 0 10px 0; }
+    .ck-gc-head { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #C6DCF4; margin-bottom: 2px; }
+    .ck-gc-delta { margin-left: auto; font-size: 10.5px; font-family: var(--font-data); color: #4ADE80; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.25); border-radius: 999px; padding: 1px 7px; }
+    .ck-gc-delta.cyan { color: #67E8F9; background: rgba(6, 182, 212, 0.14); border-color: rgba(34, 211, 238, 0.28); }
+    .ck-gc-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px; padding-top: 6px; border-top: 1px dashed rgba(56, 189, 248, 0.18); font-size: 10.5px; }
+    .ck-gc-foot .m-cell { display: flex; flex-direction: column; gap: 1px; background: rgba(6, 18, 34, 0.55); border-radius: 6px; padding: 4px 7px; }
+    .ck-gc-foot .m-k { color: #6E91B8; font-size: 10px; }
+    .ck-gc-foot .m-v { color: #E2F8F5; font-family: var(--font-data); font-weight: 600; font-size: 11px; }
+    .ck-gauge-box { width: 100%; height: 158px; min-height: 158px; }
+
+    /* 中间填充数据块（分域能耗 / 线路节能态势） */
+    .ck-sub-block {
+      position: relative; flex: 1;
+      background: linear-gradient(160deg, rgba(13, 35, 60, 0.72) 0%, rgba(8, 22, 40, 0.84) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 10px; padding: 9px 11px;
+      display: flex; flex-direction: column; justify-content: center; gap: 7px;
+    }
+    .ck-sub-title { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: #9CC2E6; }
+    .ck-sub-title .icon { color: #34D399; }
+    .ck-sub-title small { margin-left: auto; font-size: 10px; color: #5E7A9E; font-weight: 400; font-family: var(--font-data); }
+    .ck-bar-row { display: flex; flex-direction: column; gap: 3px; }
+    .ck-bar-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #B8D4EE; }
+    .ck-bar-meta .val { font-family: var(--font-data); color: #67E8F9; font-size: 10.5px; }
+    .ck-bar-track { height: 6px; border-radius: 999px; background: rgba(30, 58, 95, 0.65); overflow: hidden; }
+    .ck-bar-fill { height: 100%; border-radius: 999px; position: relative; overflow: hidden; }
+    .ck-bar-fill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); animation: shimmerFlow 2.8s ease-in-out infinite; }
+    .ck-live-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: #4ADE80; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.3); border-radius: 999px; padding: 2px 9px; font-family: var(--font-data); }
+    .ck-live-tag i { width: 6px; height: 6px; border-radius: 50%; background: #4ADE80; animation: energyPulse 2s ease-in-out infinite; }
+    .ck-live-tag.paused { color: #FBBF24; background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.32); }
+    .ck-live-tag.paused i { background: #FBBF24; animation: none; }
+    .ck-alarm-viewport { position: relative; height: 266px; overflow: hidden; mask-image: linear-gradient(180deg, transparent 0%, #000 6%, #000 92%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 6%, #000 92%, transparent 100%); }
+    .ck-alarm-track { display: flex; flex-direction: column; gap: 7px; animation: alarmMarquee 26s linear infinite; will-change: transform; }
+    .ck-alarm-viewport:hover .ck-alarm-track, .ck-alarm-track.paused { animation-play-state: paused; }
+    @keyframes alarmMarquee { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+    .ck-alarm-list .al { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 8px; background: linear-gradient(90deg, rgba(220,38,38,0.12) 0%, rgba(15, 29, 50, 0.65) 100%); border: 1px solid rgba(220, 38, 38, 0.22); border-left: 3px solid #EF4444; cursor: pointer; font-size: 12px; transition: border-color 150ms ease, background 150ms ease, transform 150ms ease; }
+    .ck-alarm-list .al.imp { background: linear-gradient(90deg, rgba(245,158,11,0.12) 0%, rgba(15, 29, 50, 0.65) 100%); border-color: rgba(245, 158, 11, 0.24); border-left-color: #F59E0B; }
+    .ck-alarm-list .al:hover { border-color: rgba(56, 189, 248, 0.55); transform: translateX(2px); }
+    .ck-alarm-list .al .al-meta { font-family: var(--font-data); font-size: 10.5px; color: #7DA2C6; flex-shrink: 0; }
+    @media (max-width: 1200px) { .cockpit { grid-template-columns: 1fr; } .ck-bottom { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .ck-alarm-track { animation: none; } .ck-alarm-viewport { overflow-y: auto; mask-image: none; -webkit-mask-image: none; } }
+  </style>
+</head>
+<body data-page="energy-cockpit">
+  <div id="shell"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+  <script src="data/mock.js"></script>
+  <script src="data/energy.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <script src="assets/energy-ui.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="assets/cockpit.js"></script>
+</body>
+</html>
