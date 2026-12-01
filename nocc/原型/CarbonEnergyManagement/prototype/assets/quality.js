@@ -299,15 +299,12 @@
     if (svg && tip) {
       var days = kpiByDate();
       $$(".trend-hit", svg).forEach(function (rect) {
-        rect.addEventListener("mousemove", function () {
+        rect.addEventListener("mousemove", function (event) {
           var d = days[+rect.dataset.i];
           if (!d) return;
           tip.style.display = "";
           tip.innerHTML = "<strong>" + esc(d.date) + "</strong><br>完整率 " + d.integrity.toFixed(2) + "% · 及时率 " + d.timely.toFixed(2) + "%";
-          var wrap = $(".trend-wrap");
-          var r = rect.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
-          tip.style.left = (r.left - wr.left + r.width / 2) + "px";
-          tip.style.top = (r.top - wr.top - 8) + "px";
+          APP.positionChartTip(tip, event.clientX, event.clientY);
         });
         rect.addEventListener("mouseleave", function () { tip.style.display = "none"; });
       });

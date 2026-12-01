@@ -312,6 +312,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .crumbs-top .crumb.current { color: var(--color-foreground); font-weight: 600; }
 .crumbs-top .sep { color: rgba(5, 150, 105, 0.35); display: flex; }
 .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.topbar-right .segmented button { white-space: nowrap; }
 
 .live-pill {
   display: inline-flex; align-items: center; gap: 6px;
@@ -560,6 +561,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   box-shadow: 0 2px 10px rgba(220, 38, 38, 0.26);
 }
 .btn-sm { padding: 4px 10px; font-size: 12px; }
+.portal-link { min-height: 32px; flex-shrink: 0; white-space: nowrap; }
 
 .icon-btn {
   width: 32px; height: 32px; padding: 0;
@@ -863,7 +865,7 @@ label.f-label { font-size: 12px; color: var(--color-muted-foreground); display: 
 .section-head h3 .icon { color: var(--color-primary); }
 .section-head .meta, .section-head .muted { margin-left: auto; }
 .status-list .list-filter { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid rgba(16, 185, 129, 0.14); }
-.curve-tip { position: absolute; z-index: 5; background: rgba(7, 25, 31, 0.94); border: 1px solid rgba(52, 211, 153, 0.35); color: #ECFEFF; font-size: 12px; padding: 6px 10px; border-radius: 7px; pointer-events: none; white-space: nowrap; }
+.curve-tip, .trend-tip { position: absolute; z-index: 5; width: max-content; max-width: calc(100% - 16px); background: rgba(7, 25, 31, 0.94); border: 1px solid rgba(52, 211, 153, 0.35); color: #ECFEFF; font-size: 12px; padding: 6px 10px; border-radius: 7px; pointer-events: none; overflow-wrap: anywhere; }
 .evt-active { box-shadow: inset 3px 0 0 var(--energy-status-alarm); }
 .evt-active td { background: rgba(220, 38, 38, 0.04); }
 
@@ -963,7 +965,6 @@ label.f-label { font-size: 12px; color: var(--color-muted-foreground); display: 
 .trend-wrap .axis { font-size: 10px; fill: #94A3B8; font-family: var(--font-data); }
 .trend-wrap .axis.red { fill: #DC2626; font-weight: 600; }
 .trend-hit:hover { fill: rgba(5, 150, 105, 0.08); }
-.trend-tip { position: absolute; z-index: 5; background: rgba(7, 25, 31, 0.94); border: 1px solid rgba(52, 211, 153, 0.35); color: #ECFEFF; font-size: 12px; padding: 6px 10px; border-radius: 7px; pointer-events: none; transform: translate(-50%, -100%); white-space: nowrap; }
 .donut-layout .donut-chart { flex-shrink: 0; }
 .donut-total { font-size: 24px; font-weight: 700; fill: var(--color-foreground); font-family: var(--font-data); }
 .donut-cap { font-size: 10.5px; fill: var(--color-muted-foreground); }
@@ -997,9 +998,18 @@ label.f-label { font-size: 12px; color: var(--color-muted-foreground); display: 
   .topbar { padding: 0 10px; gap: 8px; }
   .crumbs-top .crumb.hide-m { display: none; }
 }
+@media (max-width: 480px) {
+  .topbar { padding-inline: 8px; gap: 4px; }
+  .topbar > .icon-btn { flex-shrink: 0; }
+  .topbar-right { gap: 4px; }
+  .topbar-right .segmented button { padding-inline: 3px; font-size: 12px; }
+  .topbar-right .select { padding-inline: 4px; }
+}
 @media (max-width: 375px) {
   .kpi-grid, .kpi-grid.k4 { grid-template-columns: 1fr; }
   .filter-bar .search-wrap .input { width: 100%; }
+  .portal-link { width: 32px; padding-inline: 0; }
+  .portal-link span { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1025,23 +1035,21 @@ label.f-label { font-size: 12px; color: var(--color-muted-foreground); display: 
 @media (max-width: 1024px) { .grid > [class*="col-"] { grid-column: span 12; } }
 
 /* 指标提示 Tip（定义 + 公式 + 数据来源） */
-.tip { position: relative; display: inline-flex; align-items: center; }
+.tip { display: inline-flex; align-items: center; touch-action: manipulation; }
 .tip .tip-icon { width: 13px; height: 13px; color: #64748B; cursor: help; flex-shrink: 0; transition: color 150ms ease; }
-.tip .tip-icon:hover, .tip:hover .tip-icon, .tip:focus .tip-icon, .tip:focus-within .tip-icon { color: var(--color-primary); }
-.tip .tip-bubble {
-  position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
-  z-index: 90; width: max-content; max-width: 268px;
+.tip:hover .tip-icon, .tip:focus .tip-icon { color: var(--color-primary); }
+.tip-bubble {
+  position: fixed; top: 0; left: 0; z-index: 90;
+  width: max-content; max-width: min(268px, calc(100% - 16px));
+  max-height: calc(100% - 16px); overflow: auto;
   background: rgba(7, 25, 31, 0.96); color: #E2F8F5;
   border: 1px solid rgba(52, 211, 153, 0.38); border-radius: 10px;
   box-shadow: 0 12px 28px rgba(4, 18, 22, 0.35); padding: 10px 12px; font-size: 12px; line-height: 1.5; text-align: left;
-  opacity: 0; visibility: hidden; transition: opacity 150ms ease; pointer-events: none;
+  overflow-wrap: anywhere; pointer-events: none;
 }
-.tip .tip-bubble .tb-title { font-weight: 600; color: #34D399; margin-bottom: 3px; }
-.tip .tip-bubble .tb-formula { font-family: var(--font-data); font-size: 11.5px; color: #67E8F9; background: rgba(6, 182, 212, 0.12); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 6px; padding: 4px 7px; margin: 4px 0; font-variant-numeric: tabular-nums; }
-.tip .tip-bubble .tb-src { color: #94B4B8; font-size: 11px; }
-.tip:hover .tip-bubble, .tip:focus .tip-bubble, .tip:focus-within .tip-bubble { opacity: 1; visibility: visible; }
-.tip .tip-bubble.tb-left { left: auto; right: 0; transform: none; }
-@media (prefers-reduced-motion: reduce) { .tip .tip-bubble { transition: none; } }
+.tip-bubble .tb-title { font-weight: 600; color: #34D399; margin-bottom: 3px; }
+.tip-bubble .tb-formula { font-family: var(--font-data); font-size: 11.5px; color: #67E8F9; background: rgba(6, 182, 212, 0.12); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 6px; padding: 4px 7px; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.tip-bubble .tb-src { color: #94B4B8; font-size: 11px; }
 
 /* 横向条形图 */
 .hbar { display: flex; flex-direction: column; gap: 9px; }
@@ -1176,3 +1184,8 @@ body[data-page="energy-cockpit"] .segmented {
   border-color: rgba(56, 189, 248, 0.22);
 }
 body[data-page="energy-cockpit"] .segmented button { color: #8BA8C8; }
+
+.forecast-nav summary { cursor:pointer; list-style:none; }
+.forecast-nav summary::after { content:"▸"; margin-left:auto; }
+.forecast-nav[open] summary::after { content:"▾"; }
+.nav-sub-inner .forecast-nav a.nav-item { padding-left:52px; font-size:12px; }

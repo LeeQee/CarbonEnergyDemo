@@ -4,7 +4,7 @@ xxx地铁能源管理平台 · 二期投标原型（纯静态 HTML + JS，无构
 
 ## 目录
 
-- `prototype/` — 36 页高保真原型（ECharts 图表 + three.js 三维，mock 数据）
+- `prototype/` — 39 页高保真原型（ECharts 图表 + three.js 三维，mock 数据）
 - `design-system/` — 设计系统与页面规范
 - `需求规格说明书.md` / `PRD-产品需求文档.md` / `概要设计说明书.md` — 产品与设计文档
 - `PRD-产品需求文档-图文版.docx` / `概要设计说明书.docx` — Word 版

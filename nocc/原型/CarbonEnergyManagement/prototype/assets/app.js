@@ -46,7 +46,12 @@
     {
       key: "model", group: "关联建模分析", icon: "sparkles",
       items: [
-        { key: "bigdata", label: "负荷预测与建议", icon: "sparkles", levels: ["network"], href: "bigdata.html" },
+        { key: "forecast", label: "负荷预测与建议", icon: "sparkles", levels: ["network"], children: [
+          { key: "monitor-load", label: "负荷预测监测", href: "bigdata.html" },
+          { key: "peak-events", label: "越限预警与削峰处置", href: "bigdata.html?page=events" },
+          { key: "peak-plans", label: "削峰规则与作业计划", href: "bigdata.html?page=plans" },
+          { key: "forecast-models", label: "预测效果与模型管理", href: "bigdata.html?page=models" }
+        ] },
         { key: "diagnosis", label: "用能异常诊断", icon: "stethoscope", levels: ["network"], href: "diagnosis.html" },
         { key: "strategy", label: "节能策略执行", icon: "target", levels: ["line"], href: "strategy.html" },
         { key: "saving-effect", label: "节能评估与成效", icon: "trending-down", levels: ["network"], href: "saving-effect.html" },
@@ -109,7 +114,7 @@
       var g = NAV_TREE[i];
       if (g.leaf && g.key === active) return g.group;
       var items = g.items || [];
-      for (var j = 0; j < items.length; j++) if (items[j].key === active) return g.group;
+      for (var j = 0; j < items.length; j++) if (items[j].key === active || (items[j].children || []).some(function (c) { return c.key === active; })) return g.group;
     }
     return "";
   }
@@ -123,6 +128,11 @@
     if (state.level === "line") crumbs.push(lineName(state.line));
     var grp = groupOf(opts.active);
     if (grp) crumbs.push(grp);
+    NAV_TREE.forEach(function (group) {
+      (group.items || []).forEach(function (item) {
+        if ((item.children || []).some(function (child) { return child.key === opts.active; })) crumbs.push(item.label);
+      });
+    });
     if (opts.title && opts.title !== grp) crumbs.push(opts.title);
 
     var crumbHtml = crumbs
@@ -154,9 +164,18 @@
       var open = Object.prototype.hasOwnProperty.call(openMap, g.key)
         ? openMap[g.key]
         : items.some(function (it) { return it.key === opts.active; });
+      if (items.some(function (it) { return (it.children || []).some(function (c) { return c.key === opts.active; }); })) open = true;
       var allSoon = items.every(function (it) { return it.soon; });
       var children = items
         .map(function (it) {
+          if (it.children) {
+            var selected = it.children.some(function (c) { return c.key === opts.active; });
+            var links = it.children.map(function (c) {
+              var current = c.key === opts.active;
+              return '<a class="nav-item' + (current ? ' active' : '') + '" href="' + esc(c.href) + '"' + (current ? ' aria-current="page"' : '') + '>' + esc(c.label) + '</a>';
+            }).join("");
+            return '<details class="forecast-nav"' + (selected ? ' open' : '') + '><summary class="nav-item">' + icon(it.icon,16) + esc(it.label) + '</summary>' + links + '</details>';
+          }
           var active = it.key === opts.active ? " active" : "";
           var count = opts.badges && opts.badges[it.key] ? '<span class="badge-count">' + opts.badges[it.key] + "</span>" : "";
           return (
@@ -205,6 +224,7 @@
       '<button data-level="network" class="' + (state.level === "network" ? "active" : "") + '">线网级</button>' +
       '<button data-level="line" class="' + (state.level === "line" ? "active" : "") + '">线路级</button>' +
       "</div>" +
+      '<a class="btn btn-primary btn-sm portal-link" href="../index.html" aria-label="返回门户" title="返回门户">' + icon("undo-2", 14) + '<span>返回门户</span></a>' +
       "</div>" +
       "</header>" +
       '<main class="content" id="page-content"></main>' +
@@ -355,6 +375,22 @@
   function qs(name) {
     return new URLSearchParams(location.search).get(name);
   }
+  function positionChartTip(tip, x, y) {
+    var gap = 8;
+    var parent = tip.offsetParent;
+    var bounds = parent.getBoundingClientRect();
+    var originX = bounds.left + parent.clientLeft;
+    var originY = bounds.top + parent.clientTop;
+    var viewport = document.documentElement;
+    var topbar = document.querySelector(".topbar");
+    var minY = Math.max(0, topbar ? topbar.getBoundingClientRect().bottom : 0, originY) + gap;
+    var maxY = Math.min(viewport.clientHeight, originY + parent.clientHeight) - tip.offsetHeight - gap;
+    var maxX = Math.min(viewport.clientWidth, originX + parent.clientWidth) - tip.offsetWidth - gap;
+    var left = x + gap <= maxX ? x + gap : x - tip.offsetWidth - gap;
+    var top = y - tip.offsetHeight - gap >= minY ? y - tip.offsetHeight - gap : y + gap;
+    tip.style.left = (Math.max(originX + gap, Math.min(left, maxX)) - originX) + "px";
+    tip.style.top = (Math.max(minY, Math.min(top, maxY)) - originY) + "px";
+  }
   function maps() {
     var LINE = {}, LOC = {}, SYS = {};
     var M = window.MOCK || {};
@@ -427,6 +463,7 @@
     modal: modal,
     authModal: authModal,
     qs: qs,
+    positionChartTip: positionChartTip,
     maps: maps,
     verifyInfo: verifyInfo,
     drawer: drawer,

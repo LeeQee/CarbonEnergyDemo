@@ -35,16 +35,110 @@
 
   /* Tip：指标名后的小 info 图标，悬浮显示 定义/公式/来源 */
   function tip(title, formula, src, align) {
+    var label = [title, formula, src].filter(Boolean).join("。 ");
     return (
-      '<span class="tip" tabindex="0" role="note" aria-label="' + esc(title) + "：" + esc(formula || "") + '">' +
+      '<span class="tip" tabindex="0" role="note" aria-label="' + esc(label) + '"' +
+      (align === "left" ? ' data-align="left"' : "") + '>' +
       '<svg class="icon tip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>' +
-      '<span class="tip-bubble' + (align === "left" ? " tb-left" : "") + '">' +
+      '<template>' +
       '<div class="tb-title">' + esc(title) + "</div>" +
       (formula ? '<div class="tb-formula">' + esc(formula) + "</div>" : "") +
       (src ? '<div class="tb-src">' + esc(src) + "</div>" : "") +
-      "</span></span>"
+      "</template></span>"
     );
   }
+
+  // 气泡挂在 body，避开卡片、表格与驾驶舱自己的裁切区域。
+  var tipBubble = document.createElement("div");
+  tipBubble.className = "tip-bubble";
+  tipBubble.hidden = true;
+  tipBubble.setAttribute("aria-hidden", "true");
+  document.body.appendChild(tipBubble);
+
+  var activeTip = null;
+  var tipOpenedByKeyboard = false;
+  var tipObserver = new MutationObserver(function () {
+    if (activeTip && !activeTip.isConnected) hideTip();
+  });
+
+  function tipTrigger(node) {
+    return node instanceof Element ? node.closest(".tip") : null;
+  }
+
+  function hideTip() {
+    if (!activeTip) return;
+    activeTip = null;
+    tipBubble.hidden = true;
+    tipObserver.disconnect();
+  }
+
+  function positionTip() {
+    var gap = 8;
+    var viewport = document.documentElement;
+    var anchor = activeTip.getBoundingClientRect();
+    var centerX = (anchor.left + anchor.right) / 2;
+    var hit = document.elementFromPoint(centerX, (anchor.top + anchor.bottom) / 2);
+    if (!activeTip.contains(hit)) {
+      hideTip();
+      return;
+    }
+
+    var size = tipBubble.getBoundingClientRect();
+    var left = activeTip.dataset.align === "left" ? anchor.right - size.width : centerX - size.width / 2;
+    var top = anchor.top - size.height - gap;
+    if (top < gap && viewport.clientHeight - anchor.bottom > anchor.top) top = anchor.bottom + gap;
+    tipBubble.style.left = Math.max(gap, Math.min(left, viewport.clientWidth - size.width - gap)) + "px";
+    tipBubble.style.top = Math.max(gap, Math.min(top, viewport.clientHeight - size.height - gap)) + "px";
+  }
+
+  function showTip(trigger, fromKeyboard) {
+    tipOpenedByKeyboard = fromKeyboard;
+    if (trigger === activeTip) return;
+    var content = trigger.querySelector("template");
+    if (!content) return;
+    activeTip = trigger;
+    tipBubble.replaceChildren(content.content.cloneNode(true));
+    tipBubble.hidden = false;
+    tipObserver.observe(document.body, { childList: true, subtree: true });
+    positionTip();
+  }
+
+  document.addEventListener("pointerover", function (event) {
+    var trigger = tipTrigger(event.target);
+    if (event.pointerType !== "touch" && trigger && trigger !== tipTrigger(event.relatedTarget)) showTip(trigger, false);
+  });
+  document.addEventListener("pointerout", function (event) {
+    if (!activeTip || event.pointerType === "touch") return;
+    if (activeTip.contains(event.target) && !activeTip.contains(event.relatedTarget)) hideTip();
+  });
+  document.addEventListener("focusin", function (event) {
+    var trigger = tipTrigger(event.target);
+    if (trigger && trigger.matches(":focus-visible")) showTip(trigger, true);
+  });
+  document.addEventListener("focusout", function (event) {
+    if (activeTip === event.target) hideTip();
+  });
+  document.addEventListener("pointerdown", function (event) {
+    if (activeTip && !activeTip.contains(event.target)) hideTip();
+  }, true);
+  document.addEventListener("click", function (event) {
+    var trigger = tipTrigger(event.target);
+    if (event.pointerType !== "touch" || !trigger) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (trigger === activeTip) hideTip();
+    else showTip(trigger, false);
+  }, true);
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") hideTip();
+  });
+  window.addEventListener("scroll", function () {
+    if (!activeTip) return;
+    if (tipOpenedByKeyboard) positionTip();
+    else hideTip();
+  }, true);
+  window.addEventListener("resize", hideTip);
+  window.addEventListener("blur", hideTip);
 
   function badge(cls, iconName, text, t) {
     return '<span class="badge badge-' + cls + '"' + (t ? ' title="' + esc(t) + '"' : "") + ">" + window.icon(iconName, 13) + esc(text) + "</span>";

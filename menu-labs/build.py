@@ -51,10 +51,20 @@ def build(target):
         verify_existing(key)
         results[key] = ("已验证", LEGACY_CHECKS[key])
 
+    forecast_pages = {
+        "monitor-load": "四个预测窗口、限值与预测口径校验",
+        "peak-events": "可移峰及无可行方案反例校验",
+        "peak-plans": "计划、允许窗口与历史配置快照校验",
+        "forecast-models": "相同独立样本上的误差与漏报比较"
+    }
+    run(["node", str(ROOT / "check-forecast.cjs")], check=True)
     for menu in menus():
         key = menu["key"]
         if key in EXISTING:
             link = f"../{EXISTING[key]}/index.html"
+        elif key in forecast_pages:
+            results[key] = ("已验证", forecast_pages[key])
+            link = "../prototype/" + menu["page"]
         elif (ROOT / "modules" / f"{key}.mjs").is_file():
             report = run(["node", str(ROOT / "check.mjs"), key, "--json"], check=True,
                          capture_output=True, encoding="utf-8")
@@ -64,12 +74,12 @@ def build(target):
             link = f"{key}/index.html"
         else:
             link = "../prototype/" + menu["page"]
-        entries.append({**menu, "url": link, "question": outcome["question"] if key not in EXISTING and key in results else "", "lab": key not in EXISTING and key in results,
+        entries.append({**menu, "url": link, "question": outcome["question"] if key not in forecast_pages and key not in EXISTING and key in results else "", "lab": key not in forecast_pages and key not in EXISTING and key in results,
                         "status": results.get(key, ("待验证", ""))[0]})
     replace_json(target / "catalog.json", entries)
     write_plan(results, ROOT.parent / "metro-portal/任务计划.md")
     write_plan(results, target.parent / "任务计划.md", served=True)
-    print(f"子菜单校验完成 {len(results)}/{len(entries)}", flush=True)
+    print(f"子菜单校验完成 {sum(m['key'] in results for m in entries)}/{len(entries)}", flush=True)
 
 
 if __name__ == "__main__":

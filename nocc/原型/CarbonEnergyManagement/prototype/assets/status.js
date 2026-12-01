@@ -527,11 +527,7 @@
         var over = p[1] > th;
         tip.style.display = "";
         tip.innerHTML = "<strong>" + esc(fmtDT(p[0])) + "</strong> · " + fmtVal(p[1]) + " " + unitFor(m) + (over ? '<br><span style="color:#DC2626">' + icon("alert-triangle", 12) + " 越限（阈值 " + fmtVal(th) + "）</span>" : "");
-        var tx = x + 12, ty = e.clientY - rect.top - 10;
-        if (tx > rect.width - 150) tx = x - 150;
-        if (ty < 8) ty = 8;
-        tip.style.left = tx + "px";
-        tip.style.top = ty + "px";
+        APP.positionChartTip(tip, e.clientX, e.clientY);
         draw();
       });
       canvas.addEventListener("mouseleave", function () {

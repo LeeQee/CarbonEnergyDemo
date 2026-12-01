@@ -56,21 +56,26 @@ def build():
     print(f"门户已生成：{OUTPUT / 'index.html'}", flush=True)
 
 
+def serve(host, port):
+    SimpleHTTPRequestHandler.extensions_map[".mjs"] = "text/javascript"
+    handler = partial(SimpleHTTPRequestHandler, directory=OUTPUT)
+    with ThreadingHTTPServer((host, port), handler) as server:
+        print(f"预览地址 http://{host}:{server.server_port}/", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serve", action="store_true", help="生成后启动本地预览")
+    parser.add_argument("--host", default="127.0.0.1", help="预览监听地址，默认仅本机访问")
     parser.add_argument("--port", type=int, default=0, help="本地端口，默认自动选择空闲端口")
     args = parser.parse_args()
     build()
     if args.serve:
-        SimpleHTTPRequestHandler.extensions_map[".mjs"] = "text/javascript"
-        handler = partial(SimpleHTTPRequestHandler, directory=OUTPUT)
-        with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
-            print(f"本地预览：http://127.0.0.1:{server.server_port}/", flush=True)
-            try:
-                server.serve_forever()
-            except KeyboardInterrupt:
-                pass
+        serve(args.host, args.port)
 
 
 if __name__ == "__main__":

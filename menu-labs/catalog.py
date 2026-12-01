@@ -20,7 +20,7 @@ def menus():
         item = re.search(r'key: "([^"]+)", label: "([^"]+)".*?href: "([^"]+)"', line)
         if item:
             key, name, page = item.groups()
-            if not (PROTOTYPE / page).is_file():
+            if not (PROTOTYPE / page.partition("?")[0]).is_file():
                 raise ValueError(page)
             items.append(dict(key=key, name=name, group=group, page=page))
     if not items or len({m["key"] for m in items}) != len(items):
